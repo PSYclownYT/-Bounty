@@ -15,7 +15,13 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Build
-        run: ./gradlew --no-daemon build
+        run: |
+          ./gradlew --no-daemon build > build.log 2>&1 || {
+            tail -40 build.log | while IFS= read -r line; do
+              printf '::error::%s\n' "$line"
+            done
+            exit 1
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: wild-west-bounties-jar
