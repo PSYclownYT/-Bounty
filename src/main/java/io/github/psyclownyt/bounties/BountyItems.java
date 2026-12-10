@@ -41,7 +41,7 @@ final class BountyItems {
     }
 
     static void updateSlip(ItemStack stack, BountyData.Contract contract) {
-        stack.set(DataComponents.ITEM_LORE, new ItemLore(List.of(
+        stack.set(DataComponents.LORE, new ItemLore(List.of(
                 Component.translatable("gui.wildwestbounties.tier." + contract.tier.key).withStyle(ChatFormatting.GOLD),
                 Component.translatable(contract.complete ? "item.wildwestbounties.bounty_slip.complete"
                         : "item.wildwestbounties.bounty_slip.hint").withStyle(ChatFormatting.GRAY))));

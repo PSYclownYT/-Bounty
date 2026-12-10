@@ -111,7 +111,7 @@ final class BountyBoardMenu extends ChestMenu {
     private static ItemStack icon(Item item, Component title, Component... lore) {
         ItemStack stack = new ItemStack(item);
         stack.set(DataComponents.CUSTOM_NAME, title.copy().withStyle(ChatFormatting.GOLD));
-        stack.set(DataComponents.ITEM_LORE, new ItemLore(Arrays.stream(lore)
+        stack.set(DataComponents.LORE, new ItemLore(Arrays.stream(lore)
                 .map(line -> (Component) line.copy().withStyle(ChatFormatting.GRAY)).toList()));
         return stack;
     }
